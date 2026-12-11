@@ -46,9 +46,23 @@
     .ruo { margin-top:auto; padding-top:24px; text-align:center; font-size:11px; line-height:1.45; color:#94a3b8; }
     .view { display:none; flex-direction:column; flex:1; }
     .view.active { display:flex; }
+         .gate { position:fixed; inset:0; background:rgba(2,11,13,0.96); backdrop-filter:blur(10px); z-index:100; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .gate.hidden { display:none; }
+    .gate-box { max-width:380px; width:100%; background:#041518; border:1.5px solid var(--cyan); border-radius:20px; padding:26px 22px; text-align:center; box-shadow:0 0 32px rgba(36,216,216,0.28); }
+    .gate-title { color:var(--cyan); font-size:19px; font-weight:900; letter-spacing:0.6px; margin-bottom:12px; }
+    .gate-txt { color:#e2e8f0; font-size:13.5px; line-height:1.55; margin-bottom:20px; }
+    .gate-btn { width:100%; background:linear-gradient(135deg,#5eead4,#24d8d8); color:#021316; border:none; border-radius:12px; padding:14px; font-size:15.5px; font-weight:800; cursor:pointer; }
+
   </style>
 </head>
 <body>
+  <div class="gate" id="ruoGate">
+    <div class="gate-box">
+      <div class="gate-title">RESEARCH USE ONLY (21+)</div>
+      <div class="gate-txt">By entering, you confirm you are at least 21 years of age and a qualified professional. All materials and reference calculations are strictly for in-vitro laboratory research—not for human or veterinary consumption.</div>
+      <button class="gate-btn" onclick="enterLab()">I Am 21+ &amp; Agree — Enter</button>
+    </div>
+  </div>
   <div class="backdrop" id="bd" onclick="toggleMenu(false)"></div>
   <aside class="drawer" id="drw">
     <div class="dhead">
@@ -62,9 +76,12 @@
   </aside>
 
   <main class="shell">
-    <div class="topbar">
+          <div class="topbar">
       <button class="ibtn" id="bk" style="visibility:hidden;" onclick="go('preset')">←</button>
-      <button class="ibtn" onclick="toggleMenu(true)">☰</button>
+      <div style="display:flex;gap:8px;">
+        <button class="ibtn" id="mBtn" onclick="toggleMusic()" title="Toggle Music">🔊</button>
+        <button class="ibtn" onclick="toggleMenu(true)">☰</button>
+      </div>
     </div>
 
     <section class="view active" id="vPre">
@@ -100,7 +117,10 @@
     </section>
   </main>
 
+  <audio id="bgMusic" loop preload="auto"></audio>
+
   <script>
+
     const HOST = atob("aHR0cHM6Ly9yZXMuY2xvdWRpbmFyeS5jb20=");
     const C = HOST + "/qpmob9tq/image/upload/";
     const BG = C + "v1797012971/8BA557DA-27A8-473E-8A40-AA371D270BE1.png";
@@ -223,7 +243,7 @@
       set("rUmc", (+(mMcg * 100).toFixed(1)) + " units", false);
     }
 
-    function clr() {
+       function clr() {
       ["cStr", "cWat", "cDos"].forEach(id => document.getElementById(id).value = "");
       calc();
     }
@@ -235,7 +255,30 @@
       } catch (e) {}
       location.replace(location.href.split("?").at(0) + "?v=" + Date.now());
     }
+
+    const VID = HOST + "/qpmob9tq/video/upload/";
+    const bgMusic = document.getElementById("bgMusic");
+    const mBtn = document.getElementById("mBtn");
+    bgMusic.src = VID + "v1797023857/vaitsez-hip-hop-hip-hop-beat-645011.mp3";
+    bgMusic.volume = 0.35;
+
+    function enterLab() {
+      document.getElementById("ruoGate").classList.add("hidden");
+      bgMusic.play().then(() => { mBtn.textContent = "🔊"; }).catch(() => { mBtn.textContent = "🔇"; });
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => { mBtn.textContent = "🔊"; }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        mBtn.textContent = "🔇";
+      }
+    }
   </script>
+</body>
+</html>
+
 </body>
 </html>
 
