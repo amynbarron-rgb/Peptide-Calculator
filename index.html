@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LABFX Research — Peptide Calculator</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="theme-color" content="#020b0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LABFX Calc" />
+  <link rel="icon" type="image/png" href="https://cloudinary.com" />
+  <link rel="apple-touch-icon" href="https://cloudinary.com" />
+  <style>
+    :root {
+      --bg-dark: #020b0d;
+      --cyan: #24d8d8;
+      --cyan-glow: rgba(36, 216, 216, 0.35);
+      --text-white: #ffffff;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    body {
+      background-image: url("https://cloudinary.com");
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: 16px 20px 28px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 44px;
+      z-index: 20;
+    }
+    .icon-btn {
+      background: rgba(2, 11, 13, 0.55);
+      border: 1px solid rgba(36, 216, 216, 0.25);
+      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 22px;
+      backdrop-filter: blur(6px);
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .hero-spacer { height: 155px; flex-shrink: 0; }
+    .custom-spacer { height: 24px; flex-shrink: 0; }
+    .select-wrap { position: relative; margin-bottom: 24px; }
+    .product-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #ffffff;
+      color: #111827;
+      border: 2px solid var(--cyan);
+      border-radius: 12px;
+      padding: 14px 44px 14px 16px;
+      font-size: 17px;
+      font-weight: 600;
+      box-shadow: 0 0 18px var(--cyan-glow);
+      cursor: pointer;
+      outline: none;
+    }
+    .select-arrow {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #374151;
+      pointer-events: none;
+      font-size: 13px;
+    }
+    .protocol-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: linear-gradient(180deg, rgba(2, 11, 13, 0.35) 0%, rgba(2, 11, 13, 0.82) 100%);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(36, 216, 216, 0.14);
+    }
+    .field-block .field-label {
+      color: var(--cyan);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: 0.2px;
+    }
+    .field-block .field-value {
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      white-space: pre-line;
+      min-height: 22px;
+    }
+    .vial-stage {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+    }
+    .vial-stage img {
+      max-width: 215px;
+      max-height: 230px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
+      transition: opacity 0.2s ease;
+    }
+    .vial-stage.hidden { display: none; }
+    .calc-group { margin-bottom: 14px; }
+    .calc-label {
+      display: block;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .calc-input, .calc-output {
+      width: 100%;
+      background: #ffffff;
+      color: #111827;
+      border: 1.5px solid rgba(36, 216, 216, 0.55);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+    }
+    .calc-input:focus { border-color: var(--cyan); box-shadow: 0 0 12px var(--cyan-glow); }
+    .calc-output {
+      background: #f8fafc;
+      color: #0f172a;
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+    }
+    .calc-output.placeholder { color: #64748b; font-weight: 500; }
+    .results-divider {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 18px 0 14px;
+      letter-spacing: 0.4px;
+    }
+    .clear-btn {
+      width: 100%;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #5eead4 0%, #24d8d8 100%);
+      color: #021316;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--cyan-glow);
+    }
+    .clear-btn:active { transform: scale(0.98); }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 40;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -290px;
+      width: 275px;
+      height: 100vh;
+      background: #040d0f;
+      border-left: 1px solid rgba(36, 216, 216, 0.25);
+      z-index: 50;
+      padding: 24px 18px;
+      transition: right 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 8px;
+    }
+    .drawer-title { color: var(--cyan); font-weight: 800; font-size: 16px; }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(36, 216, 216, 0.08);
+      border: 1px solid rgba(36, 216, 216, 0.22);
+      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .drawer-item.active {
+      border-color: var(--cyan);
+      background: rgba(36, 216, 216, 0.18);
+    }
+    .ruo-footer {
+      margin-top: auto;
+      padding-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+    .view { display: none; flex-direction: column; flex: 1; }
+    .view.active { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="navDrawer">
+    <div class="drawer-header">
+      <span class="drawer-title">LABFX RESEARCH</span>
+      <button class="icon-btn" style="width:34px;height:34px;font-size:18px;" onclick="closeDrawer()">✕</button>
+    </div>
+    <button class="drawer-item active" id="navPreset" onclick="switchView('preset')">
+      <span>🧪</span> <span>Product Lookup</span>
+    </button>
+    <button class="drawer-item" id="navCustom" onclick="switchView('custom')">
+      <span>💉</span> <span>Custom Calculator</span>
+    </button>
+    <button class="drawer-item" onclick="forceClearCache()">
+      <span>🔄</span> <span>Clear Cache & Reload</span>
+    </button>
+  </aside>
+
+  <main class="app-shell">
+    <div class="top-bar">
+      <button class="icon-btn" id="backBtn" style="visibility:hidden;" onclick="switchView('preset')" aria-label="Back">←</button>
+      <button class="icon-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+    </div>
+
+    <section class="view active" id="presetView">
+      <div class="hero-spacer"></div>
+      <div class="select-wrap">
+        <select id="productSelect" class="product-select" onchange="renderProduct()">
+          <option value="">Select Product</option>
+        </select>
+        <span class="select-arrow">▼</span>
+      </div>
+
+      <div class="protocol-section">
+        <div class="field-block">
+          <div class="field-label">Starting Info:</div>
+          <div class="field-value" id="outStartingInfo"></div>
+        </div>
+        <div class="field-block">
+          <div class="field-label">Bac Water:</div>
+          <div class="field-value" id="outBacWater"></div>
+        </div>
+        <div class="field-block">
+          <div class="field-label">Dose Unit:</div>
+          <div class="field-value" id="outDoseUnit"></div>
+        </div>
+        <div class="field-block">
+          <div class="field-label">Recommended Cycle</div>
+          <div class="field-value" id="outCycle"></div>
+        </div>
+        <div class="field-block">
+          <div class="field-label">Notes:</div>
+          <div class="field-value" id="outNotes"></div>
+        </div>
+      </div>
+
+      <div class="vial-stage hidden" id="vialStage">
+        <img id="vialImage" src="" alt="LABFX Research Vial" />
+      </div>
+
+      <footer class="ruo-footer">
+        <strong>FOR RESEARCH USE ONLY (RUO)</strong><br />
+        All compounds, reconstitution references, and calculations are strictly for in-vitro laboratory research by qualified professionals. Not for human or veterinary consumption.
+      </footer>
+    </section>
+
+    <section class="view" id="customView">
+      <div class="custom-spacer"></div>
+
+      <div class="calc-group">
+        <label class="calc-label" for="inStrength">Vial Strength (mg):</label>
+        <input class="calc-input" type="number" id="inStrength" step="any" inputmode="decimal" placeholder="Enter vial mg" oninput="calculateCustom()" />
+      </div>
+
+      <div class="calc-group">
+        <label class="calc-label" for="inWater">Bac Water mL:</label>
+        <input class="calc-input" type="number" id="inWater" step="any" inputmode="decimal" placeholder="Enter mL of BAC water" oninput="calculateCustom()" />
+      </div>
+
+      <div class="calc-group">
+        <label class="calc-label" for="inDose">Desired Dose:</label>
+        <input class="calc-input" type="number" id="inDose" step="any" inputmode="decimal" placeholder="Enter dose (mg or mcg)" oninput="calculateCustom()" />
+      </div>
+
+      <div class="results-divider">Results:</div>
+
+      <div class="calc-group">
+        <label class="calc-label">Concentration:</label>
+        <div class="calc-output placeholder" id="resConc">Concentration</div>
+      </div>
+
+      <div class="calc-group">
+        <label class="calc-label">mL to Draw mg:</label>
+        <div class="calc-output placeholder" id="resMlMg">mL to Draw</div>
+      </div>
+
+      <div class="calc-group">
+        <label class="calc-label">mL to Draw mcg:</label>
+        <div class="calc-output placeholder" id="resMlMcg">mL to Draw</div>
+      </div>
+
+      <div class="calc-group">
+        <label class="calc-label">Syringe Units mg:</label>
+        <div class="calc-output placeholder" id="resUnitsMg">Syringe Units</div>
+      </div>
+
+      <div class="calc-group">
+        <label class="calc-label">Syringe Units mcg:</label>
+        <div class="calc-output placeholder" id="resUnitsMcg">Syringe Units</div>
+      </div>
+
+      <button class="clear-btn" onclick="clearCustom()">Clear Calculator</button>
+
+      <footer class="ruo-footer">
+        <strong>FOR RESEARCH USE ONLY (RUO)</strong><br />
+        Strictly for laboratory research calculations only. Not medical advice or for human/veterinary use.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      {
+        name: "5-Amino-1MQ (5mg)",
+        startingInfo: "5 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "500 mcg (0.5 mg) -> 20 units daily",
+        cycle: "6-8 weeks on, 4 weeks off",
+        notes: "NNMT inhibitor studied for cellular energy metabolism and lipid regulation.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "5-Amino-1MQ (50mg)",
+        startingInfo: "50 mg vial",
+        bacWater: "2.5 mL",
+        doseUnit: "2 mg (2,000 mcg) -> 10 units daily",
+        cycle: "6-8 weeks on, 4 weeks off",
+        notes: "Higher-concentration vial; refrigerate after reconstitution and protect from light.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "AOD-9604 (5mg)",
+        startingInfo: "5 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "250-500 mcg -> 10-20 units daily",
+        cycle: "8-12 weeks on, 4 weeks off",
+        notes: "C-terminal fragment of hGH (176-191); swirl gently when mixing—do not shake.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "BPC-157 (5mg)",
+        startingInfo: "5 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "250-500 mcg -> 10-20 units 1-2x daily",
+        cycle: "4-8 weeks on, 2-4 weeks off",
+        notes: "Body Protection Compound pentadecapeptide; stable in aqueous solution when refrigerated.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "BPC-157 (10mg)",
+        startingInfo: "10 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "500 mcg -> 10 units 1-2x daily",
+        cycle: "4-8 weeks on, 2-4 weeks off",
+        notes: "Double-strength 10 mg formulation; 10 units equals 500 mcg.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "BPC-157 / TB-500 Blend (10mg)",
+        startingInfo: "10 mg total (5 mg BPC-157 + 5 mg TB-500)",
+        bacWater: "2 mL",
+        doseUnit: "500 mcg total (250 mcg each) -> 10 units daily",
+        cycle: "4-8 weeks on, 4 weeks off",
+        notes: "Dual-peptide research blend; dose calculated on combined 10 mg total mass.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "BPC-157 / TB-500 Blend (20mg)",
+        startingInfo: "20 mg total (10 mg BPC-157 + 10 mg TB-500)",
+        bacWater: "2 mL",
+        doseUnit: "1 mg total (500 mcg each) -> 10 units daily",
+        cycle: "4-8 weeks on, 4 weeks off",
+        notes: "High-potency dual-peptide blend; 10 units delivers 500 mcg of each peptide.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "Cagrilintide (5mg)",
+        startingInfo: "5 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "250-500 mcg -> 10-20 units once weekly",
+        cycle: "8-16 weeks continuous research protocol",
+        notes: "Long-acting acylated amylin analogue; titrate gradually.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "Cagrilintide (10mg)",
+        startingInfo: "10 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "500 mcg - 1 mg -> 10-20 units once weekly",
+        cycle: "8-16 weeks continuous research protocol",
+        notes: "High-concentration amylin analogue vial; store at 2-8°C after mixing.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "Cartalax (20mg)",
+        startingInfo: "20 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "2 mg -> 20 units daily",
+        cycle: "10-20 days on, repeat every 3-6 months",
+        notes: "Khavinson tripeptide bioregulator (Ala-Glu-Asp) researched for cartilage and joint tissue.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "Cerebrolysin (60mg)",
+        startingInfo: "60 mg lyophilized vial",
+        bacWater: "3 mL",
+        doseUnit: "10-20 mg -> 50-100 units daily",
+        cycle: "10-20 days on, 4 weeks off",
+        notes: "Neuropeptide complex; reconstitute slowly along vial wall.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "CJC-1295 No DAC (5mg)",
+        startingInfo: "5 mg vial (Mod GRF 1-29)",
+        bacWater: "2 mL",
+        doseUnit: "100-200 mcg -> 4-8 units 1-2x daily",
+        cycle: "8-12 weeks on, 4 weeks off",
+        notes: "Short-acting GHRH analogue; frequently paired with Ipamorelin.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "CJC-1295 With DAC (5mg)",
+        startingInfo: "5 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "1-2 mg -> 40-80 units once weekly",
+        cycle: "8-12 weeks on, 4 weeks off",
+        notes: "Drug Affinity Complex extends half-life to ~6-8 days.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "CJC-1295 / Ipamorelin Blend (10mg)",
+        startingInfo: "10 mg total (5 mg CJC-1295 No DAC + 5 mg Ipamorelin)",
+        bacWater: "2 mL",
+        doseUnit: "200 mcg total (100 mcg each) -> 4 units 1-2x daily",
+        cycle: "8-12 weeks on, 4 weeks off",
+        notes: "Synergistic GHRH + GHRP blend; administer in fasted state.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "DSIP (5mg)",
+        startingInfo: "5 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "100-250 mcg -> 4-10 units before rest cycle",
+        cycle: "4-6 weeks on, 2-4 weeks off",
+        notes: "Delta Sleep-Inducing Peptide; avoid vigorous agitation during reconstitution.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "Epithalon (10mg)",
+        startingInfo: "10 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "1-2 mg -> 20-40 units daily",
+        cycle: "10-20 days, 2x per year",
+        notes: "Synthetic tetrapeptide (Ala-Glu-Asp-Gly) studied for telomerase activation.",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "Epithalon (50mg)",
+        startingInfo: "50 mg vial",
+        bacWater: "2.5 mL",
+        doseUnit: "5 mg -> 25 units daily",
+        cycle: "10 days on, repeat every 6 months",
+        notes: "High-dose Russian protocol vial size (20 mg/mL concentration).",
+        image: "https://cloudinary.com"
+      },
+      {
+        name: "FOXO4-DRI (10mg)",
+        startingInfo: "10 mg vial",
+        bacWater: "2 mL",
+        doseUnit: "2-3 mg -> 40-60 units every other day",
+        cycle: "3-5 doses total per cycle, repeat after 6 months",
+notes: "Cell-penetrating senolytic peptide; keep refrigerated at 2-8°C.",
+image: "cloudinary.com"
+},
+{
+name: "GHK-Cu (50mg)",
+startingInfo: "50 mg vial",
+bacWater: "2.5 mL",
+doseUnit: "1-2 mg -> 5-10 units daily",
+cycle: "6-8 weeks on, 4 weeks off",
+notes: "Naturally blue copper tripeptide-1; additional dilution reduces injection site sting.",
+image: "cloudinary.com"
+},
+{
+name: "GHK-Cu (100mg)",
+startingInfo: "100 mg vial",
+bacWater: "3 mL",
+doseUnit: "1.67-2 mg -> 5-6 units daily",
+cycle: "6-8 weeks on, 4 weeks off",
+notes: "High-potency 100 mg copper peptide vial; deep sapphire blue when reconstituted.",
+image: "cloudinary.com"
+},
+{
+name: "GHRP-2 (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "100-200 mcg -> 4-8 units 1-3x daily",
+cycle: "8-12 weeks on, 4 weeks off",
+notes: "Growth Hormone Releasing Peptide-2; administer away from carbohydrates/fats.",
+image: "cloudinary.com"
+},
+{
+name: "GHRP-6 (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "100-200 mcg -> 4-8 units 1-3x daily",
+cycle: "8-12 weeks on, 4 weeks off",
+notes: "Strong ghrelin receptor agonist; stimulates appetite signaling.",
+image: "cloudinary.com"
+},
+{
+name: "GLOW Blend (70mg)",
+startingInfo: "70 mg total (50 mg GHK-Cu + 10 mg BPC-157 + 10 mg TB-500)",
+bacWater: "3 mL",
+doseUnit: "2.33 mg total -> 10 units daily",
+cycle: "6-8 weeks on, 4 weeks off",
+notes: "Triple regenerative & collagen blend; 10 units delivers ~1.67 mg GHK-Cu + 333 mcg BPC/TB.",
+image: "cloudinary.com"
+},
+{
+name: "Glutathione (600mg)",
+startingInfo: "600 mg vial",
+bacWater: "3 mL",
+doseUnit: "100-200 mg -> 50-100 units 2-3x weekly",
+cycle: "8-12 weeks on, 2-4 weeks off",
+notes: "Master intracellular antioxidant tripeptide (200 mg/mL concentration).",
+image: "cloudinary.com"
+},
+{
+name: "Gonadorelin (2mg)",
+startingInfo: "2 mg vial",
+bacWater: "2 mL",
+doseUnit: "100-200 mcg -> 10-20 units 2-3x weekly",
+cycle: "Continuous or per research protocol",
+notes: "Synthetic GnRH decapeptide; store refrigerated after mixing.",
+image: "cloudinary.com"
+},
+{
+name: "Hexarelin (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "100-200 mcg -> 4-8 units 1-2x daily",
+cycle: "4-6 weeks on, 4 weeks off",
+notes: "Potent hexapeptide secretagogue; shorter cycles prevent pituitary desensitization.",
+image: "cloudinary.com"
+},
+{
+name: "HGH Fragment 176-191 (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "250-500 mcg -> 10-20 units 1-2x daily",
+cycle: "8-12 weeks on, 4 weeks off",
+notes: "Lipolytic hGH peptide fragment; sensitive to heat and vigorous shaking.",
+image: "cloudinary.com"
+},
+{
+name: "IGF-1 LR3 (1mg)",
+startingInfo: "1 mg (1,000 mcg) vial",
+bacWater: "2 mL",
+doseUnit: "20-50 mcg -> 4-10 units daily",
+cycle: "4-6 weeks on, 4 weeks off",
+notes: "Long-R3 Insulin-like Growth Factor-1; 10 units equals 50 mcg.",
+image: "cloudinary.com"
+},
+{
+name: "Ipamorelin (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "200-300 mcg -> 8-12 units 1-2x daily",
+cycle: "8-12 weeks on, 4 weeks off",
+notes: "Selective pentapeptide GH secretagogue with minimal cortisol/prolactin impact.",
+image: "cloudinary.com"
+},
+{
+name: "Kisspeptin-10 (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "100-200 mcg -> 4-8 units 2-3x weekly",
+cycle: "6-8 weeks on, 4 weeks off",
+notes: "Neuropeptide upstream regulator of GnRH signaling.",
+image: "cloudinary.com"
+},
+{
+name: "KLOW Blend (80mg)",
+startingInfo: "80 mg total (50 mg GHK-Cu + 10 mg BPC-157 + 10 mg TB-500 + 10 mg KPV)",
+bacWater: "3 mL",
+doseUnit: "2.67 mg total -> 10 units daily",
+cycle: "6-8 weeks on, 4 weeks off",
+notes: "4-peptide tissue & inflammation matrix (GLOW + KPV); 10 units delivers full daily ratio.",
+image: "cloudinary.com"
+},
+{
+name: "KPV (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "250-500 mcg -> 10-20 units daily",
+cycle: "4-8 weeks on, 2-4 weeks off",
+notes: "C-terminal tripeptide of alpha-MSH studied for anti-inflammatory & gut barrier pathways.",
+image: "cloudinary.com"
+},
+{
+name: "KPV (10mg)",
+startingInfo: "10 mg vial",
+bacWater: "2 mL",
+doseUnit: "500 mcg -> 10 units daily",
+cycle: "4-8 weeks on, 2-4 weeks off",
+notes: "Double-strength 10 mg KPV vial; 10 units equals 500 mcg.",
+image: "cloudinary.com"
+},
+{
+name: "LL-37 (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "100-125 mcg -> 4-5 units daily",
+cycle: "4-6 weeks on, 4 weeks off",
+notes: "Human cathelicidin antimicrobial peptide; reconstitute gently.",
+image: "cloudinary.com"
+},
+{
+name: "Melanotan II (10mg)",
+startingInfo: "10 mg vial",
+bacWater: "2 mL",
+doseUnit: "250-500 mcg -> 5-10 units 2-3x weekly",
+cycle: "4-8 weeks loading, then weekly maintenance",
+notes: "Non-selective melanocortin receptor agonist; start at low test dose (100-250 mcg).",
+image: "cloudinary.com"
+},
+{
+name: "MOTS-c (10mg)",
+startingInfo: "10 mg vial",
+bacWater: "2 mL",
+doseUnit: "5 mg -> 100 units (1 mL) 2-3x weekly",
+cycle: "4-6 weeks on, 4 weeks off",
+notes: "Mitochondrial-derived peptide (MDP) regulating AMPK and metabolic homeostasis.",
+image: "cloudinary.com"
+},
+{
+name: "NAD+ (500mg)",
+startingInfo: "500 mg buffered vial",
+bacWater: "2.5 mL",
+doseUnit: "50-100 mg -> 25-50 units 2-3x weekly",
+cycle: "8-12 weeks continuous or ongoing",
+notes: "Nicotinamide Adenine Dinucleotide coenzyme (200 mg/mL concentration); inject slowly.",
+image: "cloudinary.com"
+},
+{
+name: "Oxytocin (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "50-100 mcg -> 2-4 units as needed",
+cycle: "Intermittent research protocol",
+notes: "Nonapeptide hormone/neuropeptide; store strictly at 2-8°C.",
+image: "cloudinary.com"
+},
+{
+name: "PT-141 (10mg)",
+startingInfo: "10 mg vial (Bremelanotide)",
+bacWater: "2 mL",
+doseUnit: "1-2 mg -> 20-40 units as needed",
+cycle: "Max 2 doses per week (48h apart)",
+notes: "Melanocortin MC3R/MC4R agonist; peak effect typically 2-4 hours post-administration.",
+image: "cloudinary.com"
+},
+{
+name: "Retatrutide (10mg)",
+startingInfo: "10 mg vial",
+bacWater: "2 mL",
+doseUnit: "1-2 mg -> 20-40 units once weekly",
+cycle: "12-24 weeks progressive titration",
+notes: "Triple agonist (GLP-1 / GIP / Glucagon receptors); titrate gradually every 4 weeks.",
+image: "cloudinary.com"
+},
+{
+name: "Selank (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "250-500 mcg -> 10-20 units daily",
+cycle: "2-4 weeks on, 2 weeks off",
+notes: "Synthetic tuftsin analogue nootropic/anxiolytic peptide.",
+image: "cloudinary.com"
+},
+{
+name: "Semaglutide (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "250-500 mcg -> 10-20 units once weekly",
+cycle: "12-24 weeks progressive titration",
+notes: "Selective GLP-1 receptor agonist; start at 250 mcg (10 units) weekly for 4 weeks.",
+image: "cloudinary.com"
+},
+{
+name: "Semax (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "250-500 mcg -> 10-20 units daily",
+cycle: "2-4 weeks on, 2 weeks off",
+notes: "ACTH (4-10) analogue researched for BDNF expression and neuroprotection.",
+image: "cloudinary.com"
+},
+{
+name: "Sermorelin (5mg)",
+startingInfo: "5 mg vial",
+bacWater: "2 mL",
+doseUnit: "200-300 mcg -> 8-12 units before rest cycle",
+cycle: "8-12 weeks on, 4 weeks off",
+notes: "GHRH (1-29) bio-identical fragment; administer fasted prior to sleep.",
+image: "cloudinary.com"
+},
+{
+name: "SS-31 (10mg)",
+startingInfo: "10 mg vial (Elamipretide)",
+bacWater: "2 mL",
+doseUnit: "1-2 mg -> 20-40 units daily",
+cycle: "4-8 weeks on, 4 weeks off",
+notes: "Mitochondria-targeted tetrapeptide binding cardiolipin on the inner membrane.",
+image: "cloudinary.com"
+},
+{
+name: "TB-500 (5mg)",
+startingInfo: "5 mg vial (Thymosin Beta-4)",
+bacWater: "2 mL",
+doseUnit: "2.5 mg -> 100 units (1 mL) 2x weekly",
+cycle: "4-6 weeks loading, then 2.5 mg every 2 weeks",
+notes: "43-amino-acid actin-sequestering peptide researched for cellular migration and tissue repair.",
+image: "cloudinary.com"
+},
+{
+name: "Tesamorelin (10mg)",
+startingInfo: "10 mg vial",
+bacWater: "2 mL",
+doseUnit: "1-2 mg -> 20-40 units daily",
+cycle: "8-12 weeks on, 4 weeks off",
+notes: "Stabilized GHRH analogue studied for visceral adipose reduction and IGF-1 elevation.",
+image: "cloudinary.com"
+},
+{
+name: "Tirzepatide (10mg)",
+startingInfo: "10 mg vial",
+bacWater: "2 mL",
+doseUnit: "2.5 mg -> 50 units once weekly",
+cycle: "12-24 weeks progressive titration",
+notes: "Dual GIP / GLP-1 receptor agonist; standard starting protocol is 2.5 mg weekly for 4 weeks.",
+image: "cloudinary.com"
+}
+];
+PRODUCTS.sort((a, b) => a.name.localeCompare(b.name));
+const selectEl = document.getElementById("productSelect");
+PRODUCTS.forEach((p, idx) => {
+const opt = document.createElement("option");
+opt.value = idx;
+opt.textContent = p.name;
+selectEl.appendChild(opt);
+});
+function renderProduct() {
+const val = selectEl.value;
+const outStart = document.getElementById("outStartingInfo");
+const outWater = document.getElementById("outBacWater");
+const outDose = document.getElementById("outDoseUnit");
+const outCycle = document.getElementById("outCycle");
+const outNotes = document.getElementById("outNotes");
+const vialStage = document.getElementById("vialStage");
+const vialImg = document.getElementById("vialImage");
+if (val === "") {
+outStart.textContent = "";
+outWater.textContent = "";
+outDose.textContent = "";
+outCycle.textContent = "";
+outNotes.textContent = "";
+vialStage.classList.add("hidden");
+vialImg.src = "";
+return;
+}
+const item = PRODUCTS[Number(val)];
+outStart.textContent = item.startingInfo;
+outWater.textContent = item.bacWater;
+outDose.textContent = item.doseUnit;
+outCycle.textContent = item.cycle;
+outNotes.textContent = item.notes;
+if (item.image) {
+vialImg.src = item.image;
+vialImg.alt = item.name;
+vialStage.classList.remove("hidden");
+} else {
+vialStage.classList.add("hidden");
+}
+}
+function openDrawer() {
+document.getElementById("navDrawer").classList.add("open");
+document.getElementById("drawerBackdrop").classList.add("open");
+}
+function closeDrawer() {
+document.getElementById("navDrawer").classList.remove("open");
+document.getElementById("drawerBackdrop").classList.remove("open");
+}
+function switchView(view) {
+closeDrawer();
+const presetView = document.getElementById("presetView");
+const customView = document.getElementById("customView");
+const backBtn = document.getElementById("backBtn");
+const navPreset = document.getElementById("navPreset");
+const navCustom = document.getElementById("navCustom");
+if (view === "custom") {
+presetView.classList.remove("active");
+customView.classList.add("active");
+backBtn.style.visibility = "visible";
+navPreset.classList.remove("active");
+navCustom.classList.add("active");
+} else {
+customView.classList.remove("active");
+presetView.classList.add("active");
+backBtn.style.visibility = "hidden";
+navCustom.classList.remove("active");
+navPreset.classList.add("active");
+}
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function calculateCustom() {
+const strength = parseFloat(document.getElementById("inStrength").value);
+const water = parseFloat(document.getElementById("inWater").value);
+const dose = parseFloat(document.getElementById("inDose").value);
+const resConc = document.getElementById("resConc");
+const resMlMg = document.getElementById("resMlMg");
+const resMlMcg = document.getElementById("resMlMcg");
+const resUnitsMg = document.getElementById("resUnitsMg");
+const resUnitsMcg = document.getElementById("resUnitsMcg");
+if (!strength || !water || strength <= 0 || water <= 0) {
+resConc.textContent = "Concentration";
+resConc.classList.add("placeholder");
+resMlMg.textContent = "mL to Draw";
+resMlMg.classList.add("placeholder");
+resMlMcg.textContent = "mL to Draw";
+resMlMcg.classList.add("placeholder");
+resUnitsMg.textContent = "Syringe Units";
+resUnitsMg.classList.add("placeholder");
+resUnitsMcg.textContent = "Syringe Units";
+resUnitsMcg.classList.add("placeholder");
+return;
+}
+const concMgPerMl = strength / water;
+const concMcgPerMl = concMgPerMl * 1000;
+resConc.textContent = ${Number(concMgPerMl.toFixed(3))} mg/mL (${Number(concMcgPerMl.toFixed(1))} mcg/mL);
+resConc.classList.remove("placeholder");
+if (!dose || dose <= 0) {
+resMlMg.textContent = "mL to Draw";
+resMlMg.classList.add("placeholder");
+resMlMcg.textContent = "mL to Draw";
+resMlMcg.classList.add("placeholder");
+resUnitsMg.textContent = "Syringe Units";
+resUnitsMg.classList.add("placeholder");
+resUnitsMcg.textContent = "Syringe Units";
+resUnitsMcg.classList.add("placeholder");
+return;
+}
+const mlIfMg = dose / concMgPerMl;
+const unitsIfMg = mlIfMg * 100;
+const mlIfMcg = dose / concMcgPerMl;
+const unitsIfMcg = mlIfMcg * 100;
+resMlMg.textContent = ${Number(mlIfMg.toFixed(3))} mL;
+resMlMg.classList.remove("placeholder");
+resMlMcg.textContent = ${Number(mlIfMcg.toFixed(3))} mL;
+resMlMcg.classList.remove("placeholder");
+resUnitsMg.textContent = ${Number(unitsIfMg.toFixed(1))} units;
+resUnitsMg.classList.remove("placeholder");
+resUnitsMcg.textContent = ${Number(unitsIfMcg.toFixed(1))} units;
+resUnitsMcg.classList.remove("placeholder");
+}
+function clearCustom() {
+document.getElementById("inStrength").value = "";
+document.getElementById("inWater").value = "";
+document.getElementById("inDose").value = "";
+calculateCustom();
+}
+async function forceClearCache() {
+try {
+if ("caches" in window) {
+const keys = await caches.keys();
+await Promise.all(keys.map((k) => caches.delete(k)));
+}
+if ("serviceWorker" in navigator) {
+const regs = await navigator.serviceWorker.getRegistrations();
+await Promise.all(regs.map((r) => r.unregister()));
+}
+    } catch (e) {}
+    const base = window.location.href.split("?")[0];
+    window.location.replace(`${base}?v=${Date.now()}`);
+  }
+  </script>
+</body>
+</html>
