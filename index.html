@@ -25,7 +25,7 @@
     .arrow { position:absolute; right:16px; top:50%; transform:translateY(-50%); color:#374151; pointer-events:none; font-size:13px; }
     .card { display:flex; flex-direction:column; gap:18px; background:linear-gradient(180deg,rgba(2,11,13,0.4) 0%,rgba(2,11,13,0.85) 100%); border-radius:16px; padding:16px; border:1px solid rgba(36,216,216,0.16); }
     .lbl { color:var(--cyan); font-size:16.5px; font-weight:700; margin-bottom:4px; }
-    .val { color:#fff; font-size:16px; font-weight:600; line-height:1.4; white-space:pre-line; min-height:20px; }
+    .val { color:#fff; font-size:16px; font-weight:600; line-height:1.42; white-space:pre-line; min-height:20px; }
     .vial { margin-top:20px; display:flex; justify-content:center; align-items:center; min-height:170px; }
     .vial img { max-width:215px; max-height:230px; object-fit:contain; filter:drop-shadow(0 12px 24px rgba(0,0,0,0.85)); }
     .hidden { display:none !important; }
@@ -80,7 +80,7 @@
         <div><div class="lbl">Recommended Cycle</div><div class="val" id="oCycle"></div></div>
         <div><div class="lbl">Notes:</div><div class="val" id="oNotes"></div></div>
       </div>
-      <div class="vial hidden" id="vBox"><img id="vImg" src="" alt="Vial" /></div>
+      <div class="vial hidden" id="vBox"><img id="vImg" src="" alt="Vial" onerror="document.getElementById('vBox').classList.add('hidden')" /></div>
       <footer class="ruo"><strong>FOR RESEARCH USE ONLY (RUO)</strong><br />Strictly for in-vitro laboratory research by qualified professionals. Not for human or veterinary consumption.</footer>
     </section>
 
@@ -102,68 +102,68 @@
 
   <script>
     const HOST = atob("aHR0cHM6Ly9yZXMuY2xvdWRpbmFyeS5jb20=");
-    const C1 = HOST + "/qpmob9tq/image/upload/";
-    const C2 = HOST + "/dxxt62564/image/upload/";
-    const BG = C1 + "v1796959931/EF78DFBB-F0FE-421F-A930-6EE4045A0640.png";
-    const IC = C1 + "v1796959665/E9F6CEDA-FEF1-4FAD-BA99-1538C745157F.png";
+    const C = HOST + "/qpmob9tq/image/upload/";
+    const BG = C + "v1796959931/EF78DFBB-F0FE-421F-A930-6EE4045A0640.png";
+    const IC = C + "v1796959665/E9F6CEDA-FEF1-4FAD-BA99-1538C745157F.png";
 
-    document.body.style.backgroundImage = `url("${BG}")`;
+    document.body.style.backgroundImage = 'url("' + BG + '")';
     document.getElementById("appFavicon").href = IC;
     document.getElementById("appTouchIcon").href = IC;
 
-        const LIST = [
-         const LIST = [
-      "    const LIST = [
-         const LIST = [
-      "5-Amino-1MQ (50mg)|50 mg vial|2.5 mL|2 mg (2,000 mcg) -> 10 units daily|6-8 weeks on, 4 weeks off|Higher-concentration vial; refrigerate after reconstitution.|v1796328631/5_Amino_50.png",
-      "Adamax (10mg)|10 mg vial|2 mL|100-200 mcg -> 2-4 units daily|2-4 weeks on, 2 weeks off|N-acetyl Semax base derivative researched for BDNF and cognitive signaling.|v1796328631/Adamax.png",
-      "AHK-Cu (100mg)|100 mg vial|3 mL|1.67-2 mg -> 5-6 units daily|6-8 weeks on, 4 weeks off|Copper tripeptide-3 (Ala-His-Lys-Cu) studied for dermal and follicle remodeling.|v1796328631/AHK.png",
-      "B12 (10mg)|10 mg vial|2 mL|1 mg -> 20 units 2-3x weekly|Ongoing or per protocol|Methylcobalamin/cyanocobalamin cofactor for cellular energy metabolism.|v1796328632/B12.png",
-      "BPC + TB (10/10mg)|20 mg total (10 mg BPC-157 + 10 mg TB-500)|2 mL|1 mg total (500 mcg each) -> 10 units daily|4-8 weeks on, 4 weeks off|Dual-peptide research blend; 10 units delivers 500 mcg of each peptide.|v1796328632/BPC_TB.png",
-      "BPC-157 (10mg)|10 mg vial|2 mL|500 mcg -> 10 units 1-2x daily|4-8 weeks on, 2-4 weeks off|Body Protection Compound pentadecapeptide; refrigerate after mixing.|v1796328632/BPC10.png",
-      "Cagrilintide (10mg)|10 mg vial|2 mL|500 mcg - 1 mg -> 10-20 units once weekly|8-16 weeks continuous protocol|Long-acting acylated amylin analogue; store at 2-8°C.|v1796842181/LFXT.png",
-      "Cartalax (20mg)|20 mg vial|2 mL|2 mg -> 20 units daily|10-20 days on, repeat every 3-6 mos|Khavinson tripeptide bioregulator researched for cartilage tissue.|v1796328632/cartalax.png",
-      "CJC + IPA (5/5mg)|10 mg total (5 mg CJC-1295 No DAC + 5 mg Ipamorelin)|2 mL|200 mcg total (100 mcg each) -> 4 units 1-2x daily|8-12 weeks on, 4 weeks off|Synergistic GHRH + GHRP blend; administer in fasted state.|v1796328632/CJC_IPA.png",
-      "DSIP (15mg)|15 mg vial|3 mL|250-500 mcg -> 5-10 units before rest|4-6 weeks on, 2-4 weeks off|Delta Sleep-Inducing Peptide; avoid vigorous agitation.|v1796328630/NAD1000_5.png",
-      "Epithalon (50mg)|50 mg vial|2.5 mL|5 mg -> 25 units daily|10 days on, repeat every 6 mos|Synthetic tetrapeptide studied for telomerase activation (20 mg/mL).|v1796328632/Epi.png",
-      "GHK-Cu (50mg)|50 mg vial|2.5 mL|1-2 mg -> 5-10 units daily|6-8 weeks on, 4 weeks off|Copper tripeptide-1; additional dilution reduces site sting.|v1796328632/GHK50.png",
-      "GHK-Cu (100mg)|100 mg vial|3 mL|1.67-2 mg -> 5-6 units daily|6-8 weeks on, 4 weeks off|High-potency 100 mg copper peptide; deep sapphire blue.|v1796328633/GHK100.png",
-      "GLOW (70mg)|70 mg total (50 mg GHK-Cu + 10 mg BPC-157 + 10 mg TB-500)|3 mL|2.33 mg total -> 10 units daily|6-8 weeks on, 4 weeks off|Triple regenerative & collagen blend; 10 units delivers full daily ratio.|v1796328632/Glow.png",
-      "Glutathione (1500mg)|1500 mg vial|3 mL|200 mg -> 40 units 2-3x weekly|8-12 weeks on, 2-4 weeks off|Master intracellular antioxidant tripeptide (500 mg/mL concentration).|v1796328632/Gluta.png",
-      "HCG (10000 IU)|10,000 IU vial|2 mL|500 IU -> 10 units 2-3x weekly|Per research protocol|Human Chorionic Gonadotropin lyophilized vial; swirl gently to mix.|v1796328633/HCG.png",
-      "IGF-1 LR3 (1mg)|1 mg (1,000 mcg) vial|2 mL|20-50 mcg -> 4-10 units daily|4-6 weeks on, 4 weeks off|Long-R3 Insulin-like Growth Factor-1; 10 units equals 50 mcg.|v1796328633/IGF1.png",
-      "Ipamorelin (10mg)|10 mg vial|2 mL|250 mcg -> 5 units 1-2x daily|8-12 weeks on, 4 weeks off|Selective pentapeptide GH secretagogue with minimal cortisol impact.|v1796328633/Ipa10.png",
-      "Kisspeptin (10mg)|10 mg vial|2 mL|200 mcg -> 4 units 2-3x weekly|6-8 weeks on, 4 weeks off|Neuropeptide upstream regulator of GnRH signaling.|v1796328633/Kisspeptin.png",
-      "KLOW (80mg)|80 mg total (50 mg GHK-Cu + 10 mg BPC + 10 mg TB + 10 mg KPV)|3 mL|2.67 mg total -> 10 units daily|6-8 weeks on, 4 weeks off|4-peptide tissue & inflammation matrix (GLOW + KPV).|v1796328633/Klow.png",
-      "KPV (10mg)|10 mg vial|2 mL|500 mcg -> 10 units daily|4-8 weeks on, 2-4 weeks off|C-terminal tripeptide of alpha-MSH studied for inflammation.|v1796328633/KPV.png",
-      "LFX-RT (15mg)|15 mg vial|2 mL|1.5-3 mg -> 20-40 units once weekly|12-24 weeks progressive titration|Triple agonist (GLP-1 / GIP / Glucagon); titrate every 4 weeks.|v1796328634/LFX15.png",
-      "LFX-RT (20mg)|20 mg vial|2 mL|2-4 mg -> 20-40 units once weekly|12-24 weeks progressive titration|Triple agonist 20 mg vial (10 mg/mL concentration).|v1796328628/LFX20.png",
-      "LFX-RT (30mg)|30 mg vial|2 mL|3-6 mg -> 20-40 units once weekly|12-24 weeks progressive titration|High-potency 30 mg triple agonist vial (15 mg/mL).|v1796328628/LFX30.png",
-      "LFX-T30 (30mg)|30 mg vial|2 mL|2.5-5 mg -> 16.7-33.3 units once weekly|12-24 weeks progressive titration|Dual GIP / GLP-1 agonist 30 mg vial (15 mg/mL concentration).|v1796328628/LFXT.png",
-      "LL-37 (5mg)|5 mg vial|2 mL|100-125 mcg -> 4-5 units daily|4-6 weeks on, 4 weeks off|Human cathelicidin antimicrobial peptide; reconstitute gently.|v1796328628/LL37.png",
-      "Melanotan II (10mg)|10 mg vial|2 mL|250-500 mcg -> 5-10 units 2-3x weekly|4-8 weeks loading, then weekly|Melanocortin receptor agonist; start at low test dose.|v1796328629/MT2.png",
-      "MOTS-c (40mg)|40 mg vial|2 mL|5-10 mg -> 25-50 units 2-3x weekly|4-6 weeks on, 4 weeks off|Mitochondrial-derived peptide regulating AMPK and metabolism.|v1796328628/Mots40.png",
-      "NAD+ (500mg)|500 mg buffered vial|2.5 mL|50-100 mg -> 25-50 units 2-3x weekly|8-12 weeks continuous or ongoing|Nicotinamide Adenine Dinucleotide coenzyme (200 mg/mL).|v1796328629/NAD500.png",
-      "NAD+ (1000mg)|1000 mg buffered vial|3 mL|100 mg -> 30 units 2-3x weekly|8-12 weeks continuous or ongoing|High-potency 1000 mg NAD+ vial; inject slowly.|v1796328629/NAD1000_2.png",
-      "Oxytocin (10mg)|10 mg vial|2 mL|100 mcg -> 2 units as needed|Intermittent research protocol|Nonapeptide hormone/neuropeptide; store strictly at 2-8°C.|v1796328630/Oxy.png",
-      "PT-141 (10mg)|10 mg vial (Bremelanotide)|2 mL|1-2 mg -> 20-40 units as needed|Max 2 doses per week (48h apart)|Melanocortin MC3R/MC4R agonist; peak effect 2-4h post-dose.|v1796328630/PT.png",
-      "Selank (10mg)|10 mg vial|2 mL|500 mcg -> 10 units daily|2-4 weeks on, 2 weeks off|Synthetic tuftsin analogue nootropic/anxiolytic peptide.|v1796328630/selank10.png",
-      "Semax (10mg)|10 mg vial|2 mL|500 mcg -> 10 units daily|2-4 weeks on, 2 weeks off|ACTH (4-10) analogue researched for BDNF expression.|v1796328630/Semax10.png",
-      "SNAP-8 (10mg)|10 mg vial|2 mL|500 mcg -> 10 units daily|6-8 weeks on, 4 weeks off|Acetyl octapeptide-3 studied for neuromuscular facial tension pathways.|v1796328630/NAD1000_3.png",
-      "SS-31 (50mg)|50 mg vial (Elamipretide)|2.5 mL|5 mg -> 25 units daily|4-8 weeks on, 4 weeks off|Mitochondria-targeted tetrapeptide binding cardiolipin (20 mg/mL).|v1796328631/SS31.png",
-      "TB-500 (10mg)|10 mg vial (Thymosin Beta-4)|2 mL|2.5-5 mg -> 50-100 units 2x weekly|4-6 weeks loading, then biweekly|43-amino-acid actin-sequestering peptide for tissue repair.|v1796328631/TB-500.png",
-      "Tesamorelin (10mg)|10 mg vial|2 mL|1-2 mg -> 20-40 units daily|8-12 weeks on, 4 weeks off|Stabilized GHRH analogue studied for visceral adipose reduction.|v1796328631/Tesa10.png",
-      "Tesamorelin (20mg)|20 mg vial|2 mL|2 mg -> 20 units daily|8-12 weeks on, 4 weeks off|Double-strength 20 mg Tesamorelin vial (10 mg/mL).|v1796328631/Tesa20_2.png",
-      "Thymalin (10mg)|10 mg vial|2 mL|1-2 mg -> 20-40 units daily|10 days on, repeat every 6 mos|Thymic polypeptide bioregulator researched for immune modulation.|v1796328692/Thymalin.png",
-      "Thymosin Alpha-1 (10mg)|10 mg vial|2 mL|1.6 mg -> 32 units 2x weekly|4-8 weeks on, 4 weeks off|28-amino-acid thymic peptide studied for T-cell maturation and immune signaling.|v1796328704/Thymosin.png"
-    ].sort();
+    const LIST = [
+      { n: "5-Amino-1MQ 50mg", w: "4.0mL", d: "2.5mg", s: "Days 1-2 = 2.5mg\nDays 2+ = 5mg\nDaily", c: "4 weeks", t: "2.5mg = 20 units\n5mg = 40 units", i: C + "v1796328631/5_Amino_50.png" },
+      { n: "Adamax 10mg", w: "3.0mL", d: "300mcg", s: "Weeks 1–2 = 300mcg\nWeeks 3–4 = 500mcg\nWeeks 5–6 = 750mcg\nWeeks 7–8 = 1000mcg (1mg)\nDaily", c: "As needed", t: "300mcg = 9 units\n500mcg = 15 units\n750mcg = 23 units\n1000mcg = 30 units", i: C + "v1796328631/Adamax.png" },
+      { n: "AHK-Cu 100mg", w: "3.0mL", d: "1mg", s: "1mg = moderate\n2mg = aggressive\nDaily", c: "8 - 12 Weeks", t: "1mg = 3 units\n2mg = 6 units", i: C + "v1796328631/AHK.png" },
+      { n: "B12 10mg", w: "1.0mL", d: "1mg", s: "1mg weekly (boost phase)\nTransition to every 2-4 weeks\nOnce Weekly", c: "Depends on deficiency.", t: "1mg = 100 units", i: C + "v1796328632/B12.png" },
+{ n: "BPC-157 10mg", w: "3.0mL", d: "200mcg", s: "Weeks 1–2 = 200mcg\nWeeks 3–4 = 400mcg\nWeeks 5–8+ = 600mcg\nDaily", c: "8+ weeks", t: "200mcg = 6 units\n400mcg = 12 units\n600mcg = 18 units", i: C + "v1796328632/BPC10.png" },
+{ n: "Cagrilintide 10mg", w: "3.0mL", d: "0.6mg", s: "Once weekly\nWeeks 1–2: 0.6mg\nWeeks 3–4: 1.2mg\nWeeks 5–6: 2.4mg\nWeeks 7–26: 4.5mg", c: "6 - 9 Months", t: "0.6mg = 18 units\n1.2mg = 36 units\n2.4mg = 72 units\n4.5mg = 135 units", i: C + "v1796842181/LFXT.png" },
+{ n: "Cartalax 20mg", w: "3.0mL", d: "2mg", s: "Week 1–2 = 2mg\nWeek 3–4 = 3mg\nWeek 5–8 = 4mg\nWeeks 9–12 = 5mg\nDaily", c: "8 - 12 weeks", t: "2mg = 30 units\n3mg = 45 units\n4mg = 60 units\n5mg = 75 units", i: C + "v1796328632/cartalax.png" },
+{ n: "CJC-1295 / Ipamorelin 10mg", w: "3.0mL", d: "100mcg", s: "Weeks 1–2 = 100mcg\nWeeks 3–4 = 150mcg\nWeeks 5–6 = 200mcg\nWeeks 7–12 = 250mcg - 300mcg\nDaily", c: "12 weeks on / 2 - 4 weeks off", t: "100mcg = 3 units\n150mcg = 4.5 units\n200mcg = 6 units\n250mcg - 300mcg = 7.5 units - 9 units", i: C + "v1796328632/CJC_IPA.png" },
+{ n: "DSIP 15mg", w: "3.0mL", d: "100mcg", s: "Week 1: 100mcg\nWeek 2: 150mcg\nWeek 3: 200mcg\nWeeks 4–8+ : 300mcg\nDaily", c: "8 - 12 weeks", t: "100mcg = 2 units\n150mcg = 3 units\n200mcg = 4 units\n300mcg = 6 units", i: C + "v1796328630/NAD1000_5.png" },
+{ n: "Epithalon 10mg", w: "2.0mL", d: "3mg", s: "3- 5mg Daily\nDaily - Evening or Bedtime", c: "4 weeks on / 4 - 6 months off\n2 cycle per year", t: "3mg = 62 units\n5mg = 100 units", i: C + "v1796328632/Epi.png" },
+{ n: "GHK-Cu 50mg", w: "3.0mL", d: "1mg", s: "1mg daily Weeks 1–4\n1.5mg daily Weeks 5–8\n2mg daily Weeks 9–12\nSchedule: Daily", c: "8 - 12 weeks on / 2-4 weeks off.", t: "1mg = 6 units\n1.5mg = 9 units\n2mg = 12 units", i: C + "v1796328632/GHK50.png" },
+{ n: "GHK-Cu 100mg", w: "3.0mL", d: "1mg", s: "1mg daily Weeks 1–4\n1.5mg daily Weeks 5–8\n2mg daily Weeks 9–12\nSchedule: Daily", c: "8 - 12 weeks on / 2-4 weeks off.", t: "1mg = 3 units\n1.5mg = 5 units\n2mg = 6 units", i: C + "v1796328633/GHK100.png" },
+{ n: "GLP-3 / RT 15mg", w: "1.5mL", d: "0.5mg", s: "Once weekly\nWeeks 1–2: 0.5–1mg\nWeeks 2–4: 1–2mg\nTitrate as needed: 0.5–1mg", c: "6 - 9 Months", t: "1mg = 10 units\n1.5mg = 15 units\n2mg = 20 units", i: C + "v1796328634/LFX15.png" },
+{ n: "GLP-3 / RT 20mg", w: "2.0mL", d: "0.5mg", s: "Once weekly\nWeeks 1–2: 0.5–1mg\nWeeks 2–4: 1–2mg\nTitrate as needed: 0.5–1mg", c: "6 - 9 Months", t: "1mg = 10 units\n1.5mg = 15 units\n2mg = 20 units", i: C + "v1796328628/LFX20.png" },
+{ n: "GLP-3 / RT 30mg", w: "3.0mL", d: "0.5mg", s: "Once weekly\nWeeks 1–2: 0.5–1mg\nWeeks 2–4: 1–2mg\nTitrate as needed: 0.5–1mg", c: "6 - 9 Months", t: "1mg = 10 units\n1.5mg = 15 units\n2mg = 20 units", i: C + "v1796328628/LFX30.png" },
+{ n: "GLOW 70mg", w: "3.0mL", d: "2.3mg", s: "2.3mg\nSchedule: Daily", c: "4 - 6 weeks on / 2 - 4 weeks off", t: "2.3mg = 10 units", i: C + "v1796328632/Glow.png" },
+{ n: "Glutathione 1500mg", w: "4mL", d: "100mg", s: "100mg - 200mg = Starting Dose\n200mg - 600mg = Standard Dose\n1 - 3 Times per week", c: "4 - 6 weeks on / 2-4 weeks off", t: "100mg = 27 units\n200mg = 54 units\n300mg = 80 units", i: C + "v1796328632/Gluta.png" },
+{ n: "HCG 10000IU", w: "2.0mL", d: "500IU", s: "500IU — 3 times per week", c: "6 - 12 Weeks", t: "500IU = 10 units", i: C + "v1796328633/HCG.png" },
+{ n: "HGH-191AA 36IU", w: "3.0mL", d: "200mcg", s: "Weeks 1–2 = 200 - 300mcg\nWeeks 3–4 = 400 - 500mcg\nWeek 4–8 = 500 - 800mcg\nDaily", c: "6 - 12 Weeks", t: "200mcg = 5 units\n400mcg = 10 units\n600mcg = 15 units\n800mcg = 20 units", i: "" },
+{ n: "IGF-1 LR3 1mg", w: "3.0mL", d: "20mcg", s: "Weeks 1–2 = 20mcg\nWeeks 3–4 = 40mcg\nWeeks 5–8 = 50mcg", c: "8 weeks", t: "20mcg = 6 units\n40mcg = 12 units\n50mcg = 15 units", i: C + "v1796328633/IGF1.png" },
+{ n: "Ipamorelin 10mg", w: "3.0mL", d: "100mcg", s: "100mcg Weeks 1–2\n150mcg Weeks 3–4\n200mcg Weeks 5–8\n250mcg Weeks 9–12\nDaily Fasted - 5 days on 2 days off", c: "12 weeks on. / 4 weeks off", t: "100mcg = 3 units\n150mcg = 5 units\n200mcg = 6 units\n250mcg = 9 units", i: C + "v1796328633/Ipa10.png" },
+{ n: "Kisspeptin 10mg", w: "3.0mL", d: "100mcg", s: "Weeks 1–2 = 100mcg\nWeeks 3–12 = 200mcg\nDaily", c: "8 -12 weeks", t: "100mcg = 3 units\n200mcg = 6 units", i: C + "v1796328633/Kisspeptin.png" },
+{ n: "KLOW 80mg", w: "3.0mL", d: "1.25mg", s: "Weeks 1–2: 1.25mg daily\nWeeks 3–4: 2.5mg daily\nWeeks 5–8: 3.75mg daily\nWeeks 9–12: 2.5mg daily\nSchedule: Daily", c: "16 weeks on / 2-4 weeks off", t: "1.25mg = 7.5 units\n2.5mg = 15 units\n3.75mg = 22.5 units", i: C + "v1796328633/Klow.png" },
+      { n: "KPV 10mg", w: "3.0mL", d: "200mcg", s: "Week 1 = 200mcg\nWeek 2 = 300mcg\nWeek 3 = 400mcg\nWeeks 4–8 = 500mcg\nDaily", c: "8-16 weeks / 4 weeks off", t: "200mcg = 6 units\n300mcg = 9 units\n400mcg = 12 units\n500mcg = 15 units", i: C + "v1796328633/KPV.png" },
+      { n: "LC-553 Super Shred 10mL", w: "Premixed 10mL (no BAC added)", d: "25units", s: "Low dose: 25–50 units\nSchedule: 3 times per week", c: "4 - 8 weeks", t: "Premixed liquid vial; no BAC water addition specified.", i: C + "v1796918887/LC553.png" },
+      { n: "LL-37 5mg", w: "3.0mL", d: "50mcg", s: "Week 1: 50mcg\nWeek 2: 100mcg\nWeek 3: 150mcg\nWeek 4: 200mcg\nWeek 5: 250mcg\nWeek 6: 300mcg\nWeek 7: 350mcg\nWeek 8+: 400mcg\nOnce daily — 5 days on / 2 days off", c: "8 - 12 weeks", t: "50mcg = 3 units\n100mcg = 6 units\n150mcg = 9 units\n200mcg = 12 units\n250mcg = 15 units\n300mcg = 18 units\n350mcg = 21 units\n400mcg = 24 units", i: C + "v1796328628/LL37.png" },
+      { n: "Melanotan II 10mg", w: "3.0mL", d: "250mcg", s: "Week 1 = 250mcg\nWeek 2 = 500mcg\nWeek 3 = 750mcg\nWeeks 4–8 = 1000mcg (1mg)\nDaily", c: "8 week phase / 1-2 injections per week after to maintain.", t: "250mcg = 7.5 units\n500mcg = 15 units\n750mcg = 22.5 units\n1000mcg = 30 units", i: C + "v1796328629/MT2.png" },
+      { n: "MOTS-C 10mg", w: "3.0mL", d: "5mg", s: "5mg = Starting Dose per week\n7.5mg = Standard Dose per week\n10mg = Performance Dose per week\n10mg / week Split up 2 - 5 times / week", c: "12 weeks on / 4 - 8 weeks off", t: "5mg = 150 units (split into 3x/week)\n10mg = 300 units (split into 3x/week)", i: C + "v1796328628/Mots40.png" },
+      { n: "MOTS-C 40mg", w: "3.0mL", d: "5mg", s: "5mg = Starting Dose per week\n7.5mg = Standard Dose per week\n10mg = Performance Dose per week\n10mg / week Split up 2 - 5 times / week", c: "12 weeks on / 4 - 8 weeks off", t: "5mg = 37 units (split into 3x/week)\n10mg = 75 units (split into 3x/week)", i: C + "v1796328628/Mots40.png" },
+      { n: "NAD+ 500mg", w: "4mL", d: "50mg", s: "Week 1 = 50mg\nWeek 2 = 75mg\nWeeks 3–16 = 100mg\nSchedule: 3–5 days per week", c: "16 weeks on / 2 - 4 weeks off", t: "50mg = 40 units\n75mg = 60 units\n100mg = 80 units", i: C + "v1796328629/NAD500.png" },
+      { n: "NAD+ 1000mg", w: "4mL", d: "50mg", s: "Week 1 = 50mg\nWeek 2 = 75mg\nWeeks 3–16 = 100mg\nSchedule: 3–5 days per week", c: "16 weeks on / 2 - 4 weeks off", t: "50mg = 20 units\n75mg = 30 units\n100mg = 40 units", i: C + "v1796328629/NAD1000_2.png" },
+      { n: "Oxytocin 10mg", w: "3.0mL", d: "100mcg", s: "Weeks 1–2 = 100mcg\nWeeks 3–4 = 200mcg\nWeeks 5–6 = 300mcg\nWeeks 7–8 = 400mcg\nWeeks 9–12 = 500mcg\nSchedule: Daily", c: "12 weeks on / 4 weeks off", t: "100mcg = 3 units\n500mcg = 15 units", i: C + "v1796328630/Oxy.png" },
+      { n: "PT-141 10mg", w: "3.0mL", d: "0.5mg", s: "Starting Dose = 0.5mg\nLow Dose = 1mg\nStandard Dose = 1.75mg\nAs Needed", c: "1 injection per 24 hrs\nDo not exceed 8 injection per month.", t: "0.5mg = 15 units\n1mg = 30 units\n1.75mg = 53 units", i: C + "v1796328630/PT.png" },
+      { n: "Selank 5mg", w: "2.0mL", d: "250mcg", s: "250mcg = Low Dose\n500mcg = Moderate Dose\nDaily", c: "4 weeks on / 2 - 4 weeks off", t: "250mcg = 10 units\n500mcg = 20 units", i: C + "v1796328630/selank10.png" },
+      { n: "Selank 10mg", w: "2.0mL", d: "250mcg", s: "250mcg = Low Dose\n500mcg = Moderate Dose\nDaily", c: "4 weeks on / 2 - 4 weeks off", t: "250mcg = 5 units\n500mcg = 10 units", i: C + "v1796328630/selank10.png" },
+      { n: "Semax 5mg", w: "2.0mL", d: "100mcg", s: "100mcg - 300mcg = Low Dose\n300mcg - 600mcg = Moderate Dose\nDaily", c: "4 weeks on / 2-4 weeks off.", t: "300mcg = 12 units\n600mcg = 24 units", i: C + "v1796328630/Semax10.png" },
+      { n: "Semax 10mg", w: "2.0mL", d: "100mcg", s: "100mcg - 300mcg = Low Dose\n300mcg - 600mcg = Moderate Dose\nDaily", c: "4 weeks on / 2-4 weeks off.", t: "300mcg = 6 units\n300mcg = 12 units (as printed on card)", i: C + "v1796328630/Semax10.png" },
+      { n: "SLU-PP33 5mg", w: "3.0mL", d: "1.25mg", s: "Weeks 1–2 = 1.25mg\nWeeks 3–8 = 2.5mg\nDaily", c: "8 weeks", t: "1.25mg = 37 units\n2.50mg = 75 units", i: "" },
+      { n: "SS-31 50mg", w: "3.0mL", d: "5mg", s: "Weeks 1–2 = 5mg (Standard)\nWeeks 3–8 = 10mg (Standard)\n5mg - 20mg (Advanced)\nResearch Protocol\nDaily", c: "8 weeks", t: "5mg = 30 units\n10mg = 60 units", i: C + "v1796328631/SS31.png" },
+      { n: "Super Human Blend 10mL", w: "Premixed 10mL (no BAC added)", d: "0.25mL", s: "Standard: 0.25mL (25 units), 3 times per week\nOther card references: 0.50mL = 50 units; 0.75mL = 75 units\nHigh end: 20–25 units daily microdose", c: "8 - 12 weeks", t: "Premixed liquid vial; no BAC water addition specified.", i: C + "v1796328630/NAD1000_4.png" },
+      { n: "TB-500 / BPC-157 10mg/10mg", w: "3.0mL", d: "500mcg", s: "Weeks 1–2 = 500mcg\nWeeks 3–4 = 667mcg\nWeeks 5–8 = 1000mcg (1mg)\nDaily", c: "8 weeks", t: "500mcg = 7.5 units\n667mcg = 10 units\n1mg = 15 units", i: C + "v1796328632/BPC_TB.png" },
+      { n: "Tesamorelin / Ipamorelin 10mg/5mg", w: "3.0mL", d: "0.5mg", s: "Week 1 = 0.5mg\nWeeks 2–5 = 1mg\nWeeks 6–12 = 2mg\nDaily - 5 days on / 2 days off", c: "12 weeks on. / 4 - 6 weeks off", t: "0.5mg = 15 units\n1mg = 30 units\n2mg = 60 units", i: C + "v1796328631/Tesa10.png" },
+      { n: "Tesamorelin 10mg", w: "3.0mL", d: "1mg", s: "Week 1 = 1mg\nWeek 2–12 = 2mg\nDaily Fasted - 5 days on 2 days off", c: "12 weeks on. 4 weeks off", t: "1mg = 30 units\n2mg = 60 units", i: C + "v1796328631/Tesa10.png" },
+      { n: "Tesamorelin 20mg", w: "3.0mL", d: "1mg", s: "Week 1 = 1mg\nWeek 2–12 = 2mg\nDaily Fasted - 5 days on 2 days off", c: "12 weeks on. 4 weeks off", t: "1mg = 15 units\n2mg = 30 units", i: C + "v1796328631/Tesa20_2.png" },
+      { n: "Thymosin Alpha 1 10mg", w: "3mL", d: "300mcg", s: "Week 1 = 300mcg\nWeeks 2–8 = 500mcg\nDaily", c: "8-16 weeks", t: "300mcg = 9 units\n500mcg = 15 units", i: C + "v1796328704/Thymosin.png" },
+      { n: "Tirzepatide 30mg", w: "3.0mL", d: "2.5mg", s: "Once weekly\nWeeks 1–4: 2.5mg\nWeeks 5–8: 5mg\nWeeks 9–12: 7.5mg\nWeeks 13–16: 10mg", c: "4 - 6 months", t: "2.5mg = 25 units\n5mg = 50 units\n7.5mg = 75 units\n10mg = 100 units", i: C + "v1796328628/LFXT.png" }
+    ].sort((a, b) => a.n.localeCompare(b.n));
 
     const sel = document.getElementById("sel");
-    LIST.forEach((row, i) => {
-      const [name] = row.split("|");
+    LIST.forEach((item, idx) => {
       const o = document.createElement("option");
-      o.value = i;
-      o.textContent = name;
+      o.value = idx;
+      o.textContent = item.n;
       sel.appendChild(o);
     });
 
@@ -174,13 +174,13 @@
         box.classList.add("hidden");
         return;
       }
-      const [, start, water, dose, cycle, notes, imgFile] = LIST.at(+v).split("|");
-      document.getElementById("oStart").textContent = start;
-      document.getElementById("oWater").textContent = water;
-      document.getElementById("oDose").textContent = dose;
-      document.getElementById("oCycle").textContent = cycle;
-      document.getElementById("oNotes").textContent = notes;
-      if (imgFile) { img.src = C1 + imgFile; box.classList.remove("hidden"); } else { box.classList.add("hidden"); }
+      const item = LIST.at(+v);
+      document.getElementById("oStart").textContent = item.s;
+      document.getElementById("oWater").textContent = item.w;
+      document.getElementById("oDose").textContent = item.d;
+      document.getElementById("oCycle").textContent = item.c;
+      document.getElementById("oNotes").textContent = item.t;
+      if (item.i) { img.src = item.i; box.classList.remove("hidden"); } else { box.classList.add("hidden"); }
     }
 
     function toggleMenu(open) {
@@ -198,26 +198,18 @@
       document.getElementById("nCus").classList.toggle("active", isCus);
       window.scrollTo(0, 0);
     }
+
     function calc() {
-      const s = +document.getElementById("cStr").value;
-      const w = +document.getElementById("cWat").value;
-      const d = +document.getElementById("cDos").value;
+      const s = +document.getElementById("cStr").value, w = +document.getElementById("cWat").value, d = +document.getElementById("cDos").value;
       const set = (id, txt, ph) => { const el = document.getElementById(id); el.textContent = txt; el.classList.toggle("ph", ph); };
       if (!s || !w || s <= 0 || w <= 0) {
-        set("rCon", "Concentration", true);
-        set("rMmg", "mL to Draw", true);
-        set("rMmc", "mL to Draw", true);
-        set("rUmg", "Syringe Units", true);
-        set("rUmc", "Syringe Units", true);
+        set("rCon", "Concentration", true); set("rMmg", "mL to Draw", true); set("rMmc", "mL to Draw", true); set("rUmg", "Syringe Units", true); set("rUmc", "Syringe Units", true);
         return;
       }
       const cMg = s / w, cMcg = cMg * 1000;
       set("rCon", (+cMg.toFixed(3)) + " mg/mL (" + (+cMcg.toFixed(1)) + " mcg/mL)", false);
       if (!d || d <= 0) {
-        set("rMmg", "mL to Draw", true);
-        set("rMmc", "mL to Draw", true);
-        set("rUmg", "Syringe Units", true);
-        set("rUmc", "Syringe Units", true);
+        set("rMmg", "mL to Draw", true); set("rMmc", "mL to Draw", true); set("rUmg", "Syringe Units", true); set("rUmc", "Syringe Units", true);
         return;
       }
       const mMg = d / cMg, mMcg = d / cMcg;
@@ -242,3 +234,5 @@
   </script>
 </body>
 </html>
+
+      
