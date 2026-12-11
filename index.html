@@ -101,9 +101,9 @@
   </main>
 
   <script>
-    const HOST = "https://" + "https://cloudinary.com";
-    const C1 = HOST + "qpmob9tq/image/upload/";
-    const C2 = HOST + "dxxt62564/image/upload/";
+    const HOST = atob("aHR0cHM6Ly9yZXMuY2xvdWRpbmFyeS5jb20=");
+    const C1 = HOST + "/qpmob9tq/image/upload/";
+    const C2 = HOST + "/dxxt62564/image/upload/";
     const BG = C1 + "v1796959931/EF78DFBB-F0FE-421F-A930-6EE4045A0640.png";
     const IC = C1 + "v1796959665/E9F6CEDA-FEF1-4FAD-BA99-1538C745157F.png";
 
@@ -146,65 +146,92 @@
 ["KPV (5mg)","5 mg vial","2 mL","250-500 mcg -> 10-20 units daily","4-8 weeks on, 2-4 weeks off","C-terminal tripeptide of alpha-MSH studied for inflammation.","v1740872731/KPV_5mg_v1w73b.png"],
 ["KPV (10mg)","10 mg vial","2 mL","500 mcg -> 10 units daily","4-8 weeks on, 2-4 weeks off","Double-strength 10 mg KPV vial; 10 units equals 500 mcg.","v1740872731/KPV_10mg_r8p25x.png"],
 ["LL-37 (5mg)","5 mg vial","2 mL","100-125 mcg -> 4-5 units daily","4-6 weeks on, 4 weeks off","Human cathelicidin antimicrobial peptide; reconstitute gently.","v1740872731/LL-37_5mg_t4k82m.png"],
-["Melanotan II (10mg)","10 mg vial","2 mL","250-500 mcg -> 5-10 units 2-3x weekly","4-8 weeks loading, then weekly","Melanocortin receptor agonist; start at low test dose.","v1740872731/MT2_10mg_c3n95w.png"],
-["MOTS-c (10mg)","10 mg vial","2 mL","5 mg -> 100 units (1 mL) 2-3x weekly","4-6 weeks on, 4 weeks off","Mitochondrial-derived peptide regulating AMPK and metabolism.","v1740872731/MOTS-c_10mg_h7v19q.png"],
-["NAD+ (500mg)","500 mg buffered vial","2.5 mL","50-100 mg -> 25-50 units 2-3x weekly","8-12 weeks continuous or ongoing","Nicotinamide Adenine Dinucleotide coenzyme (200 mg/mL).","v1740872731/NAD_500mg_k2x64p.png"],
-["Oxytocin (5mg)","5 mg vial","2 mL","50-100 mcg -> 2-4 units as needed","Intermittent research protocol","Nonapeptide hormone/neuropeptide; store strictly at 2-8°C.","v1740872731/Oxytocin_5mg_b5m31r.png"],
-["PT-141 (10mg)","10 mg vial (Bremelanotide)","2 mL","1-2 mg -> 20-40 units as needed","Max 2 doses per week (48h apart)","Melanocortin MC3R/MC4R agonist; peak effect 2-4h post-dose.","v1740872731/PT-141_10mg_z9d48k.png"],
-["Retatrutide (10mg)","10 mg vial","2 mL","1-2 mg -> 20-40 units once weekly","12-24 weeks progressive titration","Triple agonist (GLP-1 / GIP / Glucagon); titrate every 4 weeks.","v1740872731/Retatrutide_10mg_p6w17n.png"],
-["Selank (5mg)","5 mg vial","2 mL","250-500 mcg -> 10-20 units daily","2-4 weeks on, 2 weeks off","Synthetic tuftsin analogue nootropic/anxiolytic peptide.","v1740872731/Selank_5mg_x8r52v.png"],
-["Semaglutide (5mg)","5 mg vial","2 mL","250-500 mcg -> 10-20 units once weekly","12-24 weeks progressive titration","Selective GLP-1 agonist; start at 250 mcg (10 units) weekly.","v1740872731/Semaglutide_5mg_q4k79m.png"],
-["Semax (5mg)","5 mg vial","2 mL","250-500 mcg -> 10-20 units daily","2-4 weeks on, 2 weeks off","ACTH (4-10) analogue researched for BDNF expression.","v1740872731/Semax_5mg_t1n63c.png"],
-["Sermorelin (5mg)","5 mg vial","2 mL","200-300 mcg -> 8-12 units before rest","8-12 weeks on, 4 weeks off","GHRH (1-29) bio-identical fragment; administer fasted.","v1740872731/Sermorelin_5mg_h5p28w.png"],
-["SS-31 (10mg)","10 mg vial (Elamipretide)","2 mL","1-2 mg -> 20-40 units daily","4-8 weeks on, 4 weeks off","Mitochondria-targeted tetrapeptide binding cardiolipin.","v1740872731/SS-31_10mg_v3b84z.png"],
-["TB-500 (5mg)","5 mg vial (Thymosin Beta-4)","2 mL","2.5 mg -> 100 units (1 mL) 2x weekly","4-6 weeks loading, then biweekly","43-amino-acid actin-sequestering peptide for tissue repair.","v1740872731/TB-500_5mg_m9k41r.png"],
-["Tesamorelin (10mg)","10 mg vial","2 mL","1-2 mg -> 20-40 units daily","8-12 weeks on, 4 weeks off","Stabilized GHRH analogue studied for visceral adipose reduction.","v1740872731/Tesamorelin_10mg_c7x95q.png"],
-["Tirzepatide (10mg)","10 mg vial","2 mL","2.5 mg -> 50 units once weekly","12-24 weeks progressive titration","Dual GIP / GLP-1 agonist; standard starting protocol 2.5 mg weekly.","v1740872731/Tirzepatide_10mg_r2w68p.png"]
-].sort((a,b) => a[0].localeCompare(b[0]));
-const sel = document.getElementById("sel");
-DATA.forEach((d,i) => { const o = document.createElement("option"); o.value = i; o.textContent = d[0]; sel.appendChild(o); });
-function showItem() {
-const v = sel.value, box = document.getElementById("vBox"), img = document.getElementById("vImg");
-if (v === "") { ["oStart","oWater","oDose","oCycle","oNotes"].forEach(id => document.getElementById(id).textContent = ""); box.classList.add("hidden"); return; }
-const d = DATA[+v];
-document.getElementById("oStart").textContent = d[1];
-document.getElementById("oWater").textContent = d[2];
-document.getElementById("oDose").textContent = d[3];
-document.getElementById("oCycle").textContent = d[4];
-document.getElementById("oNotes").textContent = d[5];
-if (d[6]) { img.src = C2 + d[6]; box.classList.remove("hidden"); } else { box.classList.add("hidden"); }
-}
-function toggleMenu(open) { document.getElementById("drw").classList.toggle("open", open); document.getElementById("bd").classList.toggle("open", open); }
-function go(view) {
-toggleMenu(false);
-const isCus = view === "custom";
-document.getElementById("vPre").classList.toggle("active", !isCus);
-document.getElementById("vCus").classList.toggle("active", isCus);
-document.getElementById("bk").style.visibility = isCus ? "visible" : "hidden";
-document.getElementById("nPre").classList.toggle("active", !isCus);
-document.getElementById("nCus").classList.toggle("active", isCus);
-window.scrollTo(0,0);
-}
-function calc() {
-const s = +document.getElementById("cStr").value, w = +document.getElementById("cWat").value, d = +document.getElementById("cDos").value;
-const set = (id, txt, ph) => { const el = document.getElementById(id); el.textContent = txt; el.classList.toggle("ph", ph); };
-if (!s || !w || s <= 0 || w <= 0) {
-set("rCon","Concentration",true); set("rMmg","mL to Draw",true); set("rMmc","mL to Draw",true); set("rUmg","Syringe Units",true); set("rUmc","Syringe Units",true); return;
-}
-const cMg = s / w, cMcg = cMg * 1000;
-set("rCon", ${+cMg.toFixed(3)} mg/mL (${+cMcg.toFixed(1)} mcg/mL), false);
-if (!d || d <= 0) { set("rMmg","mL to Draw",true); set("rMmc","mL to Draw",true); set("rUmg","Syringe Units",true); set("rUmc","Syringe Units",true); return; }
-const mMg = d / cMg, mMcg = d / cMcg;
-set("rMmg", ${+mMg.toFixed(3)} mL, false); set("rMmc", ${+mMcg.toFixed(3)} mL, false);
-set("rUmg", ${+(mMg * 100).toFixed(1)} units, false); set("rUmc", ${+(mMcg * 100).toFixed(1)} units, false);
-}
-    function clr() { ["cStr","cWat","cDos"].forEach(id => document.getElementById(id).value = ""); calc(); }
+["Melanotan II (10mg)","10 mg vial","2 mL","250-500 mcg -> 5-10 units 2-3x weekly","4-8 weeks loading, then weekly","Melanocortin receptor agonist; start at low test dose.","v1740872731/MT2_10mg_c3n95w.      "MOTS-c (10mg)|10 mg vial|2 mL|5 mg -> 100 units (1 mL) 2-3x weekly|4-6 weeks on, 4 weeks off|Mitochondrial-derived peptide regulating AMPK and metabolism.|v1740872731/MOTS-c_10mg_h7v19q.png",
+      "NAD+ (500mg)|500 mg buffered vial|2.5 mL|50-100 mg -> 25-50 units 2-3x weekly|8-12 weeks continuous or ongoing|Nicotinamide Adenine Dinucleotide coenzyme (200 mg/mL).|v1740872731/NAD_500mg_k2x64p.png",
+      "Oxytocin (5mg)|5 mg vial|2 mL|50-100 mcg -> 2-4 units as needed|Intermittent research protocol|Nonapeptide hormone/neuropeptide; store strictly at 2-8°C.|v1740872731/Oxytocin_5mg_b5m31r.png",
+      "PT-141 (10mg)|10 mg vial (Bremelanotide)|2 mL|1-2 mg -> 20-40 units as needed|Max 2 doses per week (48h apart)|Melanocortin MC3R/MC4R agonist; peak effect 2-4h post-dose.|v1740872731/PT-141_10mg_z9d48k.png",
+      "Retatrutide (10mg)|10 mg vial|2 mL|1-2 mg -> 20-40 units once weekly|12-24 weeks progressive titration|Triple agonist (GLP-1 / GIP / Glucagon); titrate every 4 weeks.|v1740872731/Retatrutide_10mg_p6w17n.png",
+      "Selank (5mg)|5 mg vial|2 mL|250-500 mcg -> 10-20 units daily|2-4 weeks on, 2 weeks off|Synthetic tuftsin analogue nootropic/anxiolytic peptide.|v1740872731/Selank_5mg_x8r52v.png",
+      "Semaglutide (5mg)|5 mg vial|2 mL|250-500 mcg -> 10-20 units once weekly|12-24 weeks progressive titration|Selective GLP-1 agonist; start at 250 mcg (10 units) weekly.|v1740872731/Semaglutide_5mg_q4k79m.png",
+      "Semax (5mg)|5 mg vial|2 mL|250-500 mcg -> 10-20 units daily|2-4 weeks on, 2 weeks off|ACTH (4-10) analogue researched for BDNF expression.|v1740872731/Semax_5mg_t1n63c.png",
+      "Sermorelin (5mg)|5 mg vial|2 mL|200-300 mcg -> 8-12 units before rest|8-12 weeks on, 4 weeks off|GHRH (1-29) bio-identical fragment; administer fasted.|v1740872731/Sermorelin_5mg_h5p28w.png",
+      "SS-31 (10mg)|10 mg vial (Elamipretide)|2 mL|1-2 mg -> 20-40 units daily|4-8 weeks on, 4 weeks off|Mitochondria-targeted tetrapeptide binding cardiolipin.|v1740872731/SS-31_10mg_v3b84z.png",
+      "TB-500 (5mg)|5 mg vial (Thymosin Beta-4)|2 mL|2.5 mg -> 100 units (1 mL) 2x weekly|4-6 weeks loading, then biweekly|43-amino-acid actin-sequestering peptide for tissue repair.|v1740872731/TB-500_5mg_m9k41r.png",
+      "Tesamorelin (10mg)|10 mg vial|2 mL|1-2 mg -> 20-40 units daily|8-12 weeks on, 4 weeks off|Stabilized GHRH analogue studied for visceral adipose reduction.|v1740872731/Tesamorelin_10mg_c7x95q.png",
+      "Tirzepatide (10mg)|10 mg vial|2 mL|2.5 mg -> 50 units once weekly|12-24 weeks progressive titration|Dual GIP / GLP-1 agonist; standard starting protocol 2.5 mg weekly.|v1740872731/Tirzepatide_10mg_r2w68p.png"
+    ].map(line => line.split("|")).sort((a, b) => a.at(0).localeCompare(b.at(0)));
+
+    const sel = document.getElementById("sel");
+    RAW.forEach((d, i) => {
+      const o = document.createElement("option");
+      o.value = i;
+      o.textContent = d.at(0);
+      sel.appendChild(o);
+    });
+
+    function showItem() {
+      const v = sel.value, box = document.getElementById("vBox"), img = document.getElementById("vImg");
+      if (v === "") {
+        ["oStart", "oWater", "oDose", "oCycle", "oNotes"].forEach(id => document.getElementById(id).textContent = "");
+        box.classList.add("hidden");
+        return;
+      }
+      const d = RAW.at(+v);
+      document.getElementById("oStart").textContent = d.at(1);
+      document.getElementById("oWater").textContent = d.at(2);
+      document.getElementById("oDose").textContent = d.at(3);
+      document.getElementById("oCycle").textContent = d.at(4);
+      document.getElementById("oNotes").textContent = d.at(5);
+      if (d.at(6)) { img.src = C2 + d.at(6); box.classList.remove("hidden"); } else { box.classList.add("hidden"); }
+    }
+
+    function toggleMenu(open) {
+      document.getElementById("drw").classList.toggle("open", open);
+      document.getElementById("bd").classList.toggle("open", open);
+    }
+
+    function go(view) {
+      toggleMenu(false);
+      const isCus = view === "custom";
+      document.getElementById("vPre").classList.toggle("active", !isCus);
+      document.getElementById("vCus").classList.toggle("active", isCus);
+      document.getElementById("bk").style.visibility = isCus ? "visible" : "hidden";
+      document.getElementById("nPre").classList.toggle("active", !isCus);
+      document.getElementById("nCus").classList.toggle("active", isCus);
+      window.scrollTo(0, 0);
+    }
+
+    function calc() {
+      const s = +document.getElementById("cStr").value, w = +document.getElementById("cWat").value, d = +document.getElementById("cDos").value;
+      const set = (id, txt, ph) => { const el = document.getElementById(id); el.textContent = txt; el.classList.toggle("ph", ph); };
+      if (!s || !w || s <= 0 || w <= 0) {
+        set("rCon", "Concentration", true); set("rMmg", "mL to Draw", true); set("rMmc", "mL to Draw", true); set("rUmg", "Syringe Units", true); set("rUmc", "Syringe Units", true);
+        return;
+      }
+      const cMg = s / w, cMcg = cMg * 1000;
+      set("rCon", (+cMg.toFixed(3)) + " mg/mL (" + (+cMcg.toFixed(1)) + " mcg/mL)", false);
+      if (!d || d <= 0) {
+        set("rMmg", "mL to Draw", true); set("rMmc", "mL to Draw", true); set("rUmg", "Syringe Units", true); set("rUmc", "Syringe Units", true);
+        return;
+      }
+      const mMg = d / cMg, mMcg = d / cMcg;
+      set("rMmg", (+mMg.toFixed(3)) + " mL", false);
+      set("rMmc", (+mMcg.toFixed(3)) + " mL", false);
+      set("rUmg", (+(mMg * 100).toFixed(1)) + " units", false);
+      set("rUmc", (+(mMcg * 100).toFixed(1)) + " units", false);
+    }
+
+    function clr() {
+      ["cStr", "cWat", "cDos"].forEach(id => document.getElementById(id).value = "");
+      calc();
+    }
+
     async function clearCache() {
       try {
         if ("caches" in window) { const k = await caches.keys(); await Promise.all(k.map(x => caches.delete(x))); }
         if ("serviceWorker" in navigator) { const r = await navigator.serviceWorker.getRegistrations(); await Promise.all(r.map(x => x.unregister())); }
       } catch (e) {}
-      location.replace(`${location.href.split("?")[0]}?v=${Date.now()}`);
+      location.replace(location.href.split("?").at(0) + "?v=" + Date.now());
     }
   </script>
 </body>
