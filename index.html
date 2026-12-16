@@ -267,7 +267,7 @@
       bgMusic.play().then(() => { mBtn.textContent = "🔊"; }).catch(() => { mBtn.textContent = "🔇"; });
     }
 
-    function toggleMusic() {
+        function toggleMusic() {
       if (bgMusic.paused) {
         bgMusic.play().then(() => { mBtn.textContent = "🔊"; }).catch(() => {});
       } else {
@@ -275,10 +275,22 @@
         mBtn.textContent = "🔇";
       }
     }
-  </script>
-</body>
-</html>
 
+    function stopBgMusicOnLeave() {
+      if (bgMusic && !bgMusic.paused) {
+        bgMusic.pause();
+        if (mBtn) mBtn.textContent = "🔇";
+      }
+    }
+
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden || document.visibilityState === "hidden") {
+        stopBgMusicOnLeave();
+      }
+    });
+    window.addEventListener("pagehide", stopBgMusicOnLeave);
+    window.addEventListener("blur", stopBgMusicOnLeave);
+  </script>
 </body>
 </html>
 
