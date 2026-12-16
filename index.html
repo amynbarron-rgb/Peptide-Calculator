@@ -256,19 +256,22 @@
       location.replace(location.href.split("?").at(0) + "?v=" + Date.now());
     }
 
-    const VID = HOST + "/qpmob9tq/video/upload/";
+        const VID = HOST + "/qpmob9tq/video/upload/";
+    const MUSIC_URL = VID + "v1797023857/vaitsez-hip-hop-hip-hop-beat-645011.mp3";
     const bgMusic = document.getElementById("bgMusic");
     const mBtn = document.getElementById("mBtn");
-    bgMusic.src = VID + "v1797023857/vaitsez-hip-hop-hip-hop-beat-645011.mp3";
+    bgMusic.src = MUSIC_URL;
     bgMusic.volume = 0.35;
 
     function enterLab() {
       document.getElementById("ruoGate").classList.add("hidden");
+      if (!bgMusic.src || bgMusic.src === location.href) bgMusic.src = MUSIC_URL;
       bgMusic.play().then(() => { mBtn.textContent = "🔊"; }).catch(() => { mBtn.textContent = "🔇"; });
     }
 
-        function toggleMusic() {
+    function toggleMusic() {
       if (bgMusic.paused) {
+        if (!bgMusic.src || bgMusic.src === location.href) bgMusic.src = MUSIC_URL;
         bgMusic.play().then(() => { mBtn.textContent = "🔊"; }).catch(() => {});
       } else {
         bgMusic.pause();
@@ -277,17 +280,23 @@
     }
 
     function stopBgMusicOnLeave() {
-      if (bgMusic && !bgMusic.paused) {
+      if (!bgMusic) return;
+      try {
         bgMusic.pause();
-        if (mBtn) mBtn.textContent = "🔇";
-      }
+        bgMusic.currentTime = 0;
+        bgMusic.removeAttribute("src");
+        bgMusic.load();
+      } catch (e) {}
+      if (mBtn) mBtn.textContent = "🔇";
     }
 
     document.addEventListener("visibilitychange", function() {
-      if (document.hidden || document.visibilityState === "hidden") {
-        stopBgMusicOnLeave();
-      }
+      if (document.hidden || document.visibilityState === "hidden") stopBgMusicOnLeave();
     });
+    document.addEventListener("webkitvisibilitychange", function() {
+      if (document.webkitHidden) stopBgMusicOnLeave();
+    });
+    document.addEventListener("freeze", stopBgMusicOnLeave);
     window.addEventListener("pagehide", stopBgMusicOnLeave);
     window.addEventListener("blur", stopBgMusicOnLeave);
   </script>
