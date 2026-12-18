@@ -184,7 +184,7 @@
 { n: "Tirzepatide 30mg", w: "3.0mL", d: "2.5mg", s: "Once weekly\nWeeks 1–4: 2.5mg\nWeeks 5–8: 5mg\nWeeks 9–12: 7.5mg\nWeeks 13–16: 10mg", c: "4 - 6 months", t: "2.5mg = 25 units\n5mg = 50 units\n7.5mg = 75 units\n10mg = 100 units", i: C + "v1797009323/LFX-T.jpg" }
 ];
 
-const CALC_SHEET_URL = "PASTE_YOUR_NEW_CALCULATOR_WEB_APP_URL_HERE";
+const CALC_SHEET_URL = "https://script.google.com/macros/s/AKfycbxlzgqzmHYE1BTqFbxohZ8ymIjEPcClvCU2uaQ5u9odaf6EEgQNerIWJ8J_tHZZ6Tlg/exec";
 const sel = document.getElementById("sel");
 
 function renderCalcDropdown() {
@@ -205,14 +205,23 @@ async function syncCalcSheet() {
   try {
     const res = await fetch(CALC_SHEET_URL + "?t=" + Date.now());
     const data = await res.json();
-    if (data && data.ok && Array.isArray(data.list) && data.list.length) {
-      LIST.length = 0;
-      data.list.forEach(item => LIST.push(item));
-      renderCalcDropdown();
-      if (sel.value !== "") showItem();
+    if (data && data.ok && Array.isArray(data.list)) {
+      if (data.list.length > 0) {
+        LIST.length = 0;
+        data.list.forEach(item => LIST.push(item));
+        renderCalcDropdown();
+        if (sel.value !== "") showItem();
+      } else if (LIST.length > 0) {
+        await fetch(CALC_SHEET_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ list: LIST })
+        });
+      }
     }
   } catch (e) {}
 }
+
 
 renderCalcDropdown();
 syncCalcSheet();
