@@ -182,14 +182,41 @@
 { n: "Thymalin 10mg", w: "3.0mL", d: "1mg", s: "1mg - 2mg Daily\nSchedule: Daily for 10 days", c: "10 days / Repeat every 6 months", t: "1mg = 30 units\n2mg = 60 units", i: C + "v1797011628/Thymalin.png" },
 { n: "Thymosin Alpha 1 10mg", w: "3mL", d: "300mcg", s: "Week 1 = 300mcg\nWeeks 2–8 = 500mcg\nDaily", c: "8-16 weeks", t: "300mcg = 9 units\n500mcg = 15 units", i: C + "v1797011630/Thy_3.png" },
 { n: "Tirzepatide 30mg", w: "3.0mL", d: "2.5mg", s: "Once weekly\nWeeks 1–4: 2.5mg\nWeeks 5–8: 5mg\nWeeks 9–12: 7.5mg\nWeeks 13–16: 10mg", c: "4 - 6 months", t: "2.5mg = 25 units\n5mg = 50 units\n7.5mg = 75 units\n10mg = 100 units", i: C + "v1797009323/LFX-T.jpg" }
-].sort((a, b) => a.n.localeCompare(b.n));
-    const sel = document.getElementById("sel");
-    LIST.forEach((item, idx) => {
-      const o = document.createElement("option");
-      o.value = idx;
-      o.textContent = item.n;
-      sel.appendChild(o);
-    });
+];
+
+const CALC_SHEET_URL = "PASTE_YOUR_NEW_CALCULATOR_WEB_APP_URL_HERE";
+const sel = document.getElementById("sel");
+
+function renderCalcDropdown() {
+  LIST.sort((a, b) => a.n.localeCompare(b.n));
+  const curVal = sel.value;
+  sel.innerHTML = '<option value="">-- Select Item --</option>';
+  LIST.forEach((item, idx) => {
+    const o = document.createElement("option");
+    o.value = idx;
+    o.textContent = item.n;
+    sel.appendChild(o);
+  });
+  if (curVal !== "" && LIST[+curVal]) sel.value = curVal;
+}
+
+async function syncCalcSheet() {
+  if (!CALC_SHEET_URL || CALC_SHEET_URL.includes("PASTE_YOUR")) return;
+  try {
+    const res = await fetch(CALC_SHEET_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.list) && data.list.length) {
+      LIST.length = 0;
+      data.list.forEach(item => LIST.push(item));
+      renderCalcDropdown();
+      if (sel.value !== "") showItem();
+    }
+  } catch (e) {}
+}
+
+renderCalcDropdown();
+syncCalcSheet();
+
 
     function showItem() {
       const v = sel.value, box = document.getElementById("vBox"), img = document.getElementById("vImg");
