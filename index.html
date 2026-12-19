@@ -297,8 +297,8 @@ syncCalcSheet();
       location.replace(location.href.split("?").at(0) + "?v=" + Date.now());
     }
 
-        const VID = HOST + "/qpmob9tq/video/upload/";
-    const MUSIC_URL = VID + "v1797023857/vaitsez-hip-hop-hip-hop-beat-645011.mp3";
+       const VID = HOST + "/qpmob9tq/video/upload/";
+    const MUSIC_URL = VID + "v1797658316/sound4stock-melodic-techno-progressive-house-extended-mix-499316.mp3";
     const bgMusic = document.getElementById("bgMusic");
     const mBtn = document.getElementById("mBtn");
     bgMusic.src = MUSIC_URL;
@@ -308,7 +308,7 @@ syncCalcSheet();
       document.getElementById("ruoGate").classList.add("hidden");
       if (!bgMusic.src || bgMusic.src === location.href) bgMusic.src = MUSIC_URL;
       bgMusic.play().then(() => { mBtn.textContent = "🔊"; }).catch(() => { mBtn.textContent = "🔇"; });
-    }
+}
 
     function toggleMusic() {
       if (bgMusic.paused) {
