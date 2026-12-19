@@ -90,12 +90,13 @@
         <select id="sel" onchange="showItem()"><option value="">Select Product</option></select>
         <span class="arrow">▼</span>
       </div>
-            <div class="card">
+                 <div class="card">
         <div><div class="lbl">Reconstitution:</div><div class="val" id="oWater"></div></div>
         <div><div class="lbl">Recommended Starting Dose:</div><div class="val" id="oDose"></div></div>
         <div><div class="lbl">Recommended Schedule:</div><div class="val" id="oStart"></div></div>
         <div><div class="lbl">Recommended Cycle:</div><div class="val" id="oCycle"></div></div>
         <div><div class="lbl">Notes:</div><div class="val" id="oNotes"></div></div>
+        <div><div class="lbl">Vials Per Cycle:</div><div class="val" id="oVials"></div></div>
       </div>
       <div class="vial hidden" id="vBox"><img id="vImg" src="" alt="Vial" onerror="document.getElementById('vBox').classList.add('hidden')" /></div>
 
@@ -229,10 +230,10 @@ renderCalcDropdown();
 syncCalcSheet();
 
 
-    function showItem() {
+   function showItem() {
       const v = sel.value, box = document.getElementById("vBox"), img = document.getElementById("vImg");
       if (v === "") {
-        ["oStart", "oWater", "oDose", "oCycle", "oNotes"].forEach(id => document.getElementById(id).textContent = "");
+        ["oStart", "oWater", "oDose", "oCycle", "oNotes", "oVials"].forEach(id => document.getElementById(id).textContent = "");
         box.classList.add("hidden");
         return;
       }
@@ -242,8 +243,10 @@ syncCalcSheet();
       document.getElementById("oDose").textContent = item.d;
       document.getElementById("oCycle").textContent = item.c;
       document.getElementById("oNotes").textContent = item.t;
+      document.getElementById("oVials").textContent = item.v || "";
       if (item.i) { img.src = item.i; box.classList.remove("hidden"); } else { box.classList.add("hidden"); }
     }
+
 
     function toggleMenu(open) {
       document.getElementById("drw").classList.toggle("open", open);
